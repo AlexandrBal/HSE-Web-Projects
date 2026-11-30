@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f5f7ef;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #343d34;
+}
+
+/* Это навигационный блок */
+
+/*Расположение логотипа и блока ссылок горизонтально с пробелом между ними*/
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 0 35px 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #dce8d2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/*Расположение ссылок в блоке ссылок в navbar в строку с gap*/
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+.sections a {
+  text-decoration: none;
+  color: #44bc2e;
+  font-size: 18px;
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+}
+
+.sections a:hover {
+  color: #3faf2b;
+}
+
+/* Это основной блок */
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  background-color: #7ed778;
+  padding: 5px 10px 5px 10px;
+}
+
+h1 {
+  margin: 30px 0 30px 10px;
+}
+
+.bucket h2, 
+.goods h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/*grid: ширина колонок распределяется в пропорции 1:2*/
+.main-frame {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-areas: "bucket goods";
+  gap: 20px;
+}
+
+.bucket {
+  height: auto;
+  grid-area: bucket;
+  border: 1px solid rgba(175, 245, 142, 0.2);
+  border-radius: 7px;
+  background-color: rgba(120, 249, 61, 0.2);
+}
+
+.goods {
+  grid-area: goods;
+}
+
+/*grid-сетка в блоке с выбором товаров (2fr): автоподстройка под ширину экрана количества карточек 
+товаров в ряду (колонок)*/
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.product-img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.btn:hover {
+  background-color: #57a958;
+}
+
+/*Небольшое flex-расположение 2-х кнопок в блоке "Корзина": кнопки "Очистить" и "К оплате"*/
+.bucket-btns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+/*flex-расположение выбранных товаров в колонку: блок "Корзина" автоматически растягивается в зависимости от 
+количества выбранных товаров*/
+.bucket-chosen {
+  display: flex;
+  flex-direction: column;
+}
+
+/*flex-расположение уже в карточке выбранного товара: название и блок с кнопками количества в строку*/
+.chosen-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 10px 10px 10px 5px;
+}
+
+/*flex-расположение уже для самих кнопок количества в ряд в карточке выбранного товара*/
+.plmn-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.plmn-btn {
+  width: 30px;
+  height: auto;
+}
+
+.up-btn {
+  display: inline-block;
+  text-decoration: none;
+  margin: 10px 0 0 0;
+}
+
+/*flex-расположение карточек с выбором товара в блоке "Товары"*/
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  padding: 15px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+footer {
+  margin: 10px 5px 10px 5px;
+}
+
+#about,
+#useful,
+#contacts {
+  margin-left: 5px;
+}
+
+#about h2,
+#useful h2,
+#contacts h2 {
+  font-size: 40px;
+  margin: 20px 0 10px 0;
+}
+
+#contacts ul {
+  padding-left: 25px;
+  list-style-type: disc;
+}
+
+/* Планшеты */
+
+@media (max-width: 1023px) {
+  .main-frame {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Телефоны */
+
+@media (max-width: 639px) {
+  .main-frame {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "bucket"
+      "goods";
+    padding: 10px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .sections {
+    gap: 10px;
+  }
+
+  .sections a {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
