@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles5.css" />
+    <title>Character card</title>
+  </head>
+  <body>
+    <div class="main-card">
+      <h1 class="name">Громила</h1>
+      <button class="btn characteristic" type="button">Характеристика</button>
+      <button class="btn inventory" type="button">Инвентарь</button>
+      <div class="text-container">
+        <div class="inventory-list hidden">
+          <ul>
+            <li>Меч</li>
+            <li>Щит</li>
+            <li>Железная броня</li>
+            <li>Молот</li>
+          </ul>
+        </div>
+        <div class="stats-list">
+          <ul>
+            <li>Сила: 15</li>
+            <li>Ловкость: 5</li>
+            <li>Интеллект: 2</li>
+            <li>Опыт: <span class="xp">0</span></li>
+          </ul>
+        </div>
+      </div>
+      <button class="btn complete" type="button">Выполнить задание</button>
+      <button class="btn quest-notif" type="button">Оповещение квеста</button>
+      <select id="char-select">
+        <option value="warrior">Воин</option>
+        <option value="mage">Маг</option>
+        <option value="rogue">Разбойник</option>
+      </select>
+    </div>
+    <div class="modal-overlay hidden">
+      <div class="modal">
+        <h2>Новый квест!</h2>
+        <p>Одолейте дракона в Пещере Теней и получите 500 опыта.</p>
+        <button class="btn modal-ok" type="button">ОК</button>
+      </div>
+    </div>
+    <script src="script3.js"></script>
+  </body>
+</html>
